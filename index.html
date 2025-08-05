@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promptyoo-1 - AI Prompt Optimizer</title>
+    <meta name="description" content="AI Prompt Optimizer - Create high-quality AI prompts with ease">
+    <meta name="keywords" content="AI, prompt, optimizer, artificial intelligence, text generation">
+    <meta property="og:title" content="Promptyoo-1 - AI Prompt Optimizer">
+    <meta property="og:description" content="AI Prompt Optimizer - Create high-quality AI prompts with ease">
+    <meta name="twitter:title" content="Promptyoo-1 - AI Prompt Optimizer">
+    <meta name="twitter:description" content="AI Prompt Optimizer - Create high-quality AI prompts with ease">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #000000;
+            --primary-hover: #333333;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #000000;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --sidebar-width: 280px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --border-color: #404040;
+            --primary-color: #ffffff;
+            --primary-hover: #cccccc;
+        }
+    }
+
+    @layer base {
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply px-4 py-2 bg-[var(--primary-color)] text-white rounded-md hover:bg-[var(--primary-hover)] transition-colors;
+        }
+        
+        .btn-secondary {
+            @apply px-4 py-2 border border-[var(--border-color)] rounded-md hover:bg-[var(--bg-secondary)] transition-colors;
+        }
+
+        .input-field {
+            @apply w-full px-3 py-2 border border-[var(--border-color)] rounded-md bg-[var(--bg-primary)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent;
+        }
+
+        .sidebar {
+            @apply w-[var(--sidebar-width)] bg-[var(--bg-secondary)] border-r border-[var(--border-color)] flex flex-col;
+        }
+
+        .history-item {
+            @apply px-3 py-2 text-sm hover:bg-[var(--bg-primary)] cursor-pointer rounded-md mx-2 mb-1 flex items-center justify-between;
+        }
+
+        .history-item.selected {
+            @apply bg-gray-200;
+        }
+
+        [data-theme="dark"] .history-item.selected {
+            @apply bg-gray-700;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/MainContent.js"></script>
+    <script type="text/babel" src="components/AuthModal.js"></script>
+    <script type="text/babel" src="components/ProfileModal.js"></script>
+    <script type="text/babel" src="utils/storage.js"></script>
+    <script type="text/babel" src="utils/promptOptimizer.js"></script>
+    <script type="text/babel" src="utils/translations.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
